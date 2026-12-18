@@ -10,7 +10,7 @@ new abalone measured in the field.
 Contents
 - COLUMN constants: raw column names and the lab / field feature sets
 - load_abalone(): loads the UCI data (online via ucimlrepo, or the local copy)
-- add_age_class(): builds the three-class target (young / prime / older)
+- add_age_class(): builds the three-class target (juvenile / prime / older)
 - QualityFixer: turns physically impossible measurements into NaN
 - FeatureEngineer: adds size and weight ratios, then keeps only the chosen feature set
 - build_preprocessor(): ColumnTransformer for imputation, transformation, scaling, encoding
@@ -47,7 +47,7 @@ LAB_RAW = ["Sex"] + SIZE_COLS + WEIGHT_COLS
 # UCI divided every continuous value by 200 for neural-network use.
 UCI_SCALE = 200
 
-AGE_CLASSES = ["young", "prime", "older"]   # 1-8 rings, 9-10 rings, 11+ rings
+AGE_CLASSES = ["juvenile", "prime", "older"]   # 1-8 rings, 9-10 rings, 11+ rings
 
 
 # ---------------------------------------------------------------------------
@@ -83,7 +83,7 @@ def load_abalone(local_path="data/abalone.data", restore_units=True):
 
 def add_age_class(df, bins=(0, 8, 10, np.inf), labels=AGE_CLASSES):
     """Three age classes used by the dataset's original benchmark:
-    young = 1-8 rings, prime = 9-10 rings, older = 11+ rings."""
+    juvenile = 1-8 rings, prime = 9-10 rings, older = 11+ rings."""
     out = df.copy()
     out["Age_class"] = pd.cut(out["Rings"], bins=bins, labels=labels).astype(str)
     return out
