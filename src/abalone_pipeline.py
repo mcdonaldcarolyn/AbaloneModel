@@ -82,7 +82,7 @@ def load_abalone(local_path="data/abalone.data", restore_units=True):
 
 
 def add_age_class(df, bins=(0, 8, 10, np.inf), labels=AGE_CLASSES):
-    """Three age classes used by the dataset's original benchmark:
+    """Three age classes, grouped as in Clark, Schreter & Adams (1996):
     juvenile = 1-8 rings, prime = 9-10 rings, older = 11+ rings."""
     out = df.copy()
     out["Age_class"] = pd.cut(out["Rings"], bins=bins, labels=labels).astype(str)
